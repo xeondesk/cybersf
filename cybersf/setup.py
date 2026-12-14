@@ -76,12 +76,13 @@ setup(
     url=URL,
     project_urls=PROJECT_URLS,
     packages=find_packages(exclude=["tests", "*.tests", "*.tests.*", "tests.*"]),
+    package_data={"cybersf": ["data/*.json"]},
+    include_package_data=True,
     entry_points={
         "console_scripts": ["cybersf=cybersf.__main__:main"],
     },
     install_requires=get_requirements("requirements.txt"),
     extras_require={"dev": get_requirements("requirements-dev.txt")},
-    include_package_data=True,
     license="MIT",
     keywords=NAME,
     classifiers=[
