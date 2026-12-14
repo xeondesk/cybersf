@@ -192,6 +192,12 @@ def main():
     parser = argparse.ArgumentParser(description="A Penetration Testing Framework")
     parser.add_argument("-i", "--info", action="store_true", help="gets cybersf info")
     parser.add_argument("-s", "--suggest", action="store_true", help="suggest a tool")
+    parser.add_argument(
+        "-g",
+        "--generate",
+        action="store_true",
+        help="scaffold a new cybersf tool wrapper (see also `python -m cybersf.generate`)",
+    )
     subparsers = parser.add_subparsers(dest="command")
     catalog_parser = subparsers.add_parser(
         "catalog", help="browse the read-only tool catalog"
@@ -221,6 +227,12 @@ def main():
         info()
     elif args.suggest:
         cybersf.core.utilities.suggest_tool()
+    elif args.generate:
+        from cybersf.generate import main as generate_main
+
+        # ``cybersf --generate`` opens the interactive generator. For
+        # non-interactive scaffolding use ``python -m cybersf.generate --item ...``.
+        return generate_main(argv=[])
     elif args.command == "catalog":
         filters = ("query", "category", "status", "limit", "format", "catalog")
         if any(getattr(args, name) is not None for name in filters):
